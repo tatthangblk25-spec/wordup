@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE log SYSTEM "logger.dtd">
+<log>
+<record>
+  <date>2025-11-02T05:57:54.355607Z</date>
+  <millis>1762063074355</millis>
+  <nanos>607000</nanos>
+  <sequence>0</sequence>
+  <logger>org.tttdk.management.DictionaryManagement</logger>
+  <level>INFO</level>
+  <class>org.tttdk.management.DictionaryManagementSQLite</class>
+  <method>&lt;init&gt;</method>
+  <thread>32</thread>
+  <message>Connection to SQLite DB successful.</message>
+</record>
+<record>
+  <date>2025-11-02T05:58:08.302337900Z</date>
+  <millis>1762063088302</millis>
+  <nanos>337900</nanos>
+  <sequence>1</sequence>
+  <logger>org.tttdk.management.DictionaryManagement</logger>
+  <level>INFO</level>
+  <class>org.tttdk.management.DictionaryManagementSQLite</class>
+  <method>closeConnection</method>
+  <thread>32</thread>
+  <message>Connection to SQLite DB closed.</message>
+</record>
+</log>

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>  <!-- Bao gồm Button, HBox, VBox, Label, ListView, Region -->
+<?import javafx.scene.image.*?>    <!-- ImageView và Image cho icon -->
+<?import javafx.scene.layout.*?>   <!-- AnchorPane, StackPane, etc. -->
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="705.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.tttdk.controllers.FlashcardController">
+   <center>
+      <AnchorPane prefHeight="705.0" prefWidth="1100.0" styleClass="flashcard-pane" BorderPane.alignment="CENTER">
+         <children>
+            <VBox prefHeight="705.0" prefWidth="1100.0" spacing="20.0" AnchorPane.topAnchor="0.0">
+               <children>
+                  <!-- Header với tiêu đề và progress (tùy chọn) -->
+                  <HBox prefHeight="60.0" prefWidth="1100.0" alignment="CENTER_LEFT">
+                     <children>
+                        <Label text="Flashcard Learning" prefHeight="50.0" prefWidth="300.0" styleClass="title-label" stylesheets="@css/labels.css">
+                           <font>
+                              <Font name="System Bold" size="28.0" />
+                           </font>
+                           <padding>
+                              <Insets left="20.0" right="40.0" />
+                           </padding>
+                           <HBox.margin>
+                              <Insets top="5.0" />
+                           </HBox.margin>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="progressLabel" text="Card 1/50" prefHeight="30.0" prefWidth="100.0" styleClass="progress-label" stylesheets="@css/labels.css">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <HBox.margin>
+                              <Insets right="20.0" />
+                           </HBox.margin>
+                        </Label>
+                     </children>
+                  </HBox>
+                  
+                  <!-- Card chính: StackPane cho flip animation -->
+                  <StackPane fx:id="cardStack" prefHeight="400.0" prefWidth="800.0" styleClass="flashcard-stack" stylesheets="@css/flashcard.css">
+                     <children>
+                        <!-- Mặt trước: Từ tiếng Anh -->
+                        <AnchorPane prefHeight="400.0" prefWidth="800.0" style="-fx-background-color: linear-gradient(to bottom, #f0f8ff, #e6f3ff); -fx-border-color: #4682b4; -fx-border-width: 2; -fx-border-radius: 10;">
+                           <children>
+                              <Label fx:id="frontLabel" alignment="CENTER" contentDisplay="CENTER" text="Click to flip the card!" prefHeight="400.0" prefWidth="800.0" styleClass="card-label-front" stylesheets="@css/card-labels.css">
+                                 <font>
+                                    <Font name="System Bold" size="32.0" />
+                                 </font>
+                                 <padding>
+                                    <Insets all="20.0" />
+                                 </padding>
+                              </Label>
+                           </children>
+                        </AnchorPane>
+                        
+                        <!-- Mặt sau: Nghĩa tiếng Việt + giải thích ngắn -->
+                        <AnchorPane prefHeight="400.0" prefWidth="800.0" style="-fx-background-color: linear-gradient(to bottom, #fff0f5, #ffe4e1); -fx-border-color: #ff69b4; -fx-border-width: 2; -fx-border-radius: 10;" visible="false">
+                           <children>
+                              <VBox prefHeight="400.0" prefWidth="800.0" alignment="CENTER" spacing="10.0">
+                                 <Label fx:id="backLabel" alignment="CENTER" contentDisplay="CENTER" text="Nghĩa tiếng Việt ở đây" prefHeight="100.0" prefWidth="800.0" styleClass="card-label-back" stylesheets="@css/card-labels.css">
+                                    <font>
+                                       <Font name="System Bold" size="28.0" />
+                                    </font>
+                                    <padding>
+                                       <Insets all="10.0" />
+                                    </padding>
+                                 </Label>
+                                 <Label fx:id="explanationLabel" alignment="CENTER" contentDisplay="CENTER" text="Giải thích ngắn gọn..." prefHeight="200.0" prefWidth="800.0" styleClass="explanation-label" stylesheets="@css/labels.css">
+                                    <font>
+                                       <Font size="16.0" />
+                                    </font>
+                                    <padding>
+                                       <Insets all="10.0" />
+                                    </padding>
+                                 </Label>
+                              </VBox>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                     <StackPane.margin>
+                        <Insets top="50.0" />
+                     </StackPane.margin>
+                  </StackPane>
+                  
+                  <!-- Buttons điều khiển -->
+                  <HBox prefHeight="60.0" prefWidth="1100.0" alignment="CENTER" spacing="20.0">
+                     <children>
+                        <StackPane prefHeight="52.0" prefWidth="52.0" styleClass="utility-button" stylesheets="@css/utility-buttons.css" onMouseClicked="#handlePreviousCard">
+                           <children>
+                              <ImageView fitHeight="52.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@icons/utilities/previous.png" />
+                                 </image>
+                              </ImageView>
+                           </children>
+                        </StackPane>
+                        
+                        <Button fx:id="nextButton" mnemonicParsing="false" onAction="#handleNextCard" prefHeight="45.0" prefWidth="150.0" styleClass="action-button" text="Next Card" stylesheets="@css/buttons.css">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Button>
+                        
+                        <StackPane prefHeight="52.0" prefWidth="52.0" styleClass="utility-button" stylesheets="@css/utility-buttons.css" onMouseClicked="#handlePlaySound">
+                           <children>
+                              <ImageView fx:id="soundButton" fitHeight="52.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@icons/utilities/audioUS.png" />
+                                 </image>
+                              </ImageView>
+                           </children>
+                        </StackPane>
+                        
+                        <Button fx:id="shuffleButton" mnemonicParsing="false" onAction="#handleShuffleDeck" prefHeight="45.0" prefWidth="120.0" styleClass="action-button" text="Shuffle" stylesheets="@css/buttons.css">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Button>
+                        
+                        <Region HBox.hgrow="ALWAYS" />
+                        
+                        <Button fx:id="addToFavoritesButton" mnemonicParsing="false" onAction="#handleAddToFavorites" prefHeight="45.0" prefWidth="150.0" styleClass="action-button" text="Add to Favorites" stylesheets="@css/buttons.css">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Button>
+                     </children>
+                     <padding>
+                        <Insets bottom="20.0" />
+                     </padding>
+                  </HBox>
+               </children>
+               <padding>
+                  <Insets left="20.0" right="20.0" top="10.0" />
+               </padding>
+            </VBox>
+         </children>
+      </AnchorPane>
+   </center>
+   <right>
+      <!-- Sidebar: List các từ trong deck (tùy chọn, để chọn manual) -->
+      <VBox prefHeight="705.0" prefWidth="250.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Deck List" prefHeight="40.0" prefWidth="250.0" styleClass="sidebar-title" stylesheets="@css/labels.css">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+               <padding>
+                  <Insets all="10.0" />
+               </padding>
+            </Label>
+            <ListView fx:id="deckListView" prefHeight="665.0" prefWidth="250.0" styleClass="deck-list" stylesheets="@css/deck-list.css" onMouseClicked="#onDeckItemClick">
+               <!-- Items sẽ load động từ controller -->
+            </ListView>
+         </children>
+         <padding>
+            <Insets left="10.0" />
+         </padding>
+      </VBox>
+   </right>
+</BorderPane>
